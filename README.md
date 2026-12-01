@@ -37,22 +37,6 @@ script.js   - Analisis URL, kuesioner, OCR, autentikasi demo, dan riwayat
 README.md   - Dokumentasi proyek
 .gitignore  - File dan folder yang tidak disertakan ke Git
 ```
-
-## Deployment GitHub Pages
-
-1. Buat repository baru di GitHub.
-2. Jalankan perintah berikut dari folder proyek:
-
-```powershell
-git remote add origin https://github.com/NAMA-PENGGUNA/NAMA-REPOSITORY.git
-git branch -M main
-git push -u origin main
-```
-
-3. Buka **Settings > Pages** pada repository.
-4. Pada **Build and deployment**, pilih **Deploy from a branch**.
-5. Pilih branch `main` dan folder `/ (root)`, lalu simpan.
-
 ## Catatan Keamanan
 
 - Hasil merupakan indikasi risiko, bukan jaminan bahwa website aman atau berbahaya.
