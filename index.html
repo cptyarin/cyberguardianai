@@ -1,0 +1,266 @@
+<!doctype html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="CyberGuardian AI membantu memeriksa risiko tautan, pesan, dan screenshot secara sederhana.">
+  <title>CyberGuardian AI</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <nav class="navbar" aria-label="Navigasi utama">
+    <a class="brand" href="#beranda" aria-label="CyberGuardian AI beranda">
+      <span class="brand-mark" aria-hidden="true">
+        <svg viewBox="0 0 24 24"><path d="M12 2 4.5 5v5.7c0 4.8 3.2 9.3 7.5 10.3 4.3-1 7.5-5.5 7.5-10.3V5L12 2Zm0 3.1 4.7 1.9v3.7c0 3.1-1.9 6.2-4.7 7.3-2.8-1.1-4.7-4.2-4.7-7.3V7l4.7-1.9Zm-1.1 8.7 4.2-4.2-1.4-1.4-2.8 2.8-1.1-1.1-1.4 1.4 2.5 2.5Z"/></svg>
+      </span>
+      <span>Cyber<span>Guardian</span> AI</span>
+    </a>
+    <button class="nav-toggle" type="button" aria-label="Buka menu" aria-expanded="false">
+      <span></span><span></span><span></span>
+    </button>
+    <div class="nav-links">
+      <a href="#cara-kerja">Cara Kerja</a>
+      <a href="#risiko">Jenis Risiko</a>
+      <a href="#unggah">Analisis Screenshot</a>
+      <button class="btn btn-small btn-outline" id="historyNavBtn" type="button">Riwayat</button>
+      <button class="btn btn-small btn-primary" id="authNavBtn" type="button">Masuk</button>
+    </div>
+  </nav>
+
+  <main>
+    <section class="hero" id="beranda">
+      <div class="hero-glow glow-one"></div>
+      <div class="hero-glow glow-two"></div>
+      <div class="hero-content">
+        <div class="eyebrow"><span class="pulse-dot"></span> Pendamping keamanan digital</div>
+        <h1>Waspadai tautan.<br><span>Lindungi dirimu.</span></h1>
+        <p class="hero-copy">Periksa website mencurigakan sebelum memasukkan kata sandi, OTP, atau melakukan pembayaran.</p>
+        <form class="url-checker" id="urlForm">
+          <label class="sr-only" for="urlInput">Alamat website</label>
+          <span class="url-icon" aria-hidden="true">
+            <svg viewBox="0 0 24 24"><path d="M10.6 13.4a2 2 0 0 1 0-2.8l3.1-3.1a2 2 0 1 1 2.8 2.8l-1.2 1.2a1 1 0 0 0 1.4 1.4l1.2-1.2a4 4 0 0 0-5.7-5.7l-3.1 3.1a4 4 0 0 0 0 5.7 1 1 0 1 0 1.5-1.4Zm2.8-2.8a2 2 0 0 1 0 2.8l-3.1 3.1a2 2 0 1 1-2.8-2.8l1.2-1.2a1 1 0 1 0-1.4-1.4l-1.2 1.2a4 4 0 1 0 5.7 5.7l3.1-3.1a4 4 0 0 0 0-5.7 1 1 0 0 0-1.5 1.4Z"/></svg>
+          </span>
+          <input id="urlInput" type="text" placeholder="tempel-tautan-website.com" autocomplete="off">
+          <button class="btn btn-primary" type="submit">Periksa Sekarang
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m9 18 6-6-6-6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          </button>
+        </form>
+        <div class="trust-row">
+          <span><svg viewBox="0 0 24 24"><path d="M12 2 4.5 5v5.7c0 4.8 3.2 9.3 7.5 10.3 4.3-1 7.5-5.5 7.5-10.3V5L12 2Z"/></svg> Tidak membuka tautan berbahaya</span>
+          <span><svg viewBox="0 0 24 24"><path d="M7 10V7a5 5 0 0 1 10 0v3m-11 0h12v10H6V10Z"/></svg> Privasi terlindungi</span>
+        </div>
+      </div>
+      <div class="hero-visual" aria-label="Contoh hasil pemeriksaan">
+        <div class="scan-card">
+          <div class="scan-card-head">
+            <div>
+              <span class="mini-label">Hasil pemeriksaan</span>
+              <strong>matahari-login.com</strong>
+            </div>
+            <span class="status-badge danger">Sangat Berbahaya</span>
+          </div>
+          <div class="risk-ring-wrap">
+            <div class="risk-ring" style="--score:92">
+              <div><strong>92</strong><span>/100</span></div>
+            </div>
+            <div class="risk-detail">
+              <p><b>Skor Risiko Tinggi</b></p>
+              <span>Website ini menunjukkan beberapa tanda mencurigakan.</span>
+            </div>
+          </div>
+          <div class="finding-list">
+            <div class="finding"><span class="finding-icon red">!</span><div><strong>Domain meniru layanan resmi</strong><small>Nama alamat berbeda dari layanan yang ditampilkan.</small></div></div>
+            <div class="finding"><span class="finding-icon orange">i</span><div><strong>Meminta kode OTP</strong><small>Jangan pernah membagikan OTP kepada siapa pun.</small></div></div>
+            <div class="finding"><span class="finding-icon orange">i</span><div><strong>Ancaman akun diblokir</strong><small>Kalimat mendesak dibuat untuk menimbulkan kepanikan.</small></div></div>
+          </div>
+          <div class="demo-action">
+            <svg viewBox="0 0 24 24"><path d="M12 9v4m0 4h.01M10.3 3.6 2.7 17a2 2 0 0 0 1.7 3h15.2a2 2 0 0 0 1.7-3L13.7 3.6a2 2 0 0 0-3.4 0Z"/></svg>
+            <span><b>Rekomendasi:</b> Jangan login dan jangan memasukkan kode OTP.</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="steps-section" id="cara-kerja">
+      <div class="section-heading">
+        <span class="section-kicker">Cara Kerja</span>
+        <h2>Tiga langkah menuju <span>lebih aman</span></h2>
+        <p>Pemeriksaan sederhana dengan penjelasan yang mudah dipahami.</p>
+      </div>
+      <div class="steps-grid">
+        <article class="step-card">
+          <span class="step-number">01</span>
+          <div class="step-icon blue"><svg viewBox="0 0 24 24"><path d="M10.6 13.4a2 2 0 0 1 0-2.8l3.1-3.1a2 2 0 1 1 2.8 2.8l-1.2 1.2a1 1 0 0 0 1.4 1.4l1.2-1.2a4 4 0 0 0-5.7-5.7l-3.1 3.1a4 4 0 0 0 0 5.7 1 1 0 1 0 1.5-1.4Z"/></svg></div>
+          <h3>Masukkan Tautan</h3>
+          <p>Tempel alamat website atau unggah screenshot untuk diperiksa.</p>
+        </article>
+        <article class="step-card">
+          <span class="step-number">02</span>
+          <div class="step-icon cyan"><svg viewBox="0 0 24 24"><path d="M9 3h6l1 3 3 1v6l-3 1-1 3H9l-1-3-3-1V7l3-1 1-3Zm3 12a3 3 0 1 0 0-6 3 3 0 0 0 0 6Z"/></svg></div>
+          <h3>Analisis Indikator</h3>
+          <p>Sistem menilai HTTPS, pola alamat, teks, dan jawaban pengguna.</p>
+        </article>
+        <article class="step-card">
+          <span class="step-number">03</span>
+          <div class="step-icon green"><svg viewBox="0 0 24 24"><path d="m5 12 4 4L19 6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+          <h3>Dapatkan Rekomendasi</h3>
+          <p>Lihat skor, alasan, dan tindakan aman yang disarankan.</p>
+        </article>
+      </div>
+    </section>
+
+    <section class="risk-section" id="risiko">
+      <div class="section-heading left-heading">
+        <span class="section-kicker">Perlindungan Lengkap</span>
+        <h2>Kenali berbagai <span>modus penipuan</span></h2>
+      </div>
+      <div class="risk-grid">
+        <article class="risk-card"><div class="risk-card-icon"><svg viewBox="0 0 24 24"><path d="M12 2 4.5 5v5.7c0 4.8 3.2 9.3 7.5 10.3 4.3-1 7.5-5.5 7.5-10.3V5L12 2Z"/></svg></div><h3>Risiko Phishing</h3><p>Website palsu yang meniru layanan resmi untuk mencuri akun.</p></article>
+        <article class="risk-card"><div class="risk-card-icon"><svg viewBox="0 0 24 24"><path d="M3 7h18v12H3V7Zm3-3h12v3H6V4Zm2 8h2m4 0h2"/></svg></div><h3>Penipuan Transaksi</h3><p>Pembayaran di luar platform atau rekening atas nama pribadi.</p></article>
+        <article class="risk-card"><div class="risk-card-icon"><svg viewBox="0 0 24 24"><path d="M12 2a7 7 0 0 0-7 7v3H3v7h18v-7h-2V9a7 7 0 0 0-7-7Zm-3 10V9a3 3 0 0 1 6 0v3H9Z"/></svg></div><h3>Pencurian Data</h3><p>Kecurigaan pencurian OTP, PIN, KTP, dan informasi kartu.</p></article>
+        <article class="risk-card"><div class="risk-card-icon"><svg viewBox="0 0 24 24"><path d="M12 22a10 10 0 1 0 0-20 10 10 0 0 0 0 20Zm0-15v6m0 3h.01"/></svg></div><h3>Tekanan Psikologis</h3><p>Ancaman, kepanikan, hadiah palsu, atau batas waktu buatan.</p></article>
+      </div>
+    </section>
+
+    <section class="upload-section" id="unggah">
+      <div class="upload-copy">
+        <span class="section-kicker">Analisis Screenshot</span>
+        <h2>Punya bukti berupa gambar? <span>Unggah di sini.</span></h2>
+        <p>CyberGuardian AI membantu meninjau screenshot pesan atau halaman website melalui pratinjau dan pertanyaan konfirmasi.</p>
+        <ul>
+          <li><span>✓</span> Mendukung JPG dan PNG</li>
+          <li><span>✓</span> Pertanyaan konfirmasi dapat dipilih</li>
+          <li><span>✓</span> Gambar tidak disimpan permanen</li>
+        </ul>
+      </div>
+      <div class="upload-card">
+        <label class="drop-zone" id="dropZone" for="screenshotInput">
+          <input type="file" id="screenshotInput" accept="image/png,image/jpeg">
+          <div class="upload-preview" id="uploadPreview" hidden><img id="previewImage" alt="Pratinjau screenshot"></div>
+          <div class="upload-placeholder" id="uploadPlaceholder">
+            <div class="upload-icon"><svg viewBox="0 0 24 24"><path d="M12 16V4m0 0L7 9m5-5 5 5M5 20h14"/></svg></div>
+            <strong>Taruh gambar di sini</strong>
+            <span>atau klik untuk memilih file</span>
+            <small>Maksimal 5 MB · JPG, PNG</small>
+          </div>
+        </label>
+        <div class="ocr-status" id="ocrStatus" hidden>
+          <div class="ocr-status-head"><strong id="ocrStatusTitle">Memindai teks...</strong><span id="ocrStatusPercent">0%</span></div>
+          <div class="ocr-progress"><span id="ocrProgress"></span></div>
+        </div>
+        <div class="ocr-result" id="ocrResult" hidden>
+          <label for="detectedText">Teks terdeteksi</label>
+          <textarea id="detectedText" rows="4" placeholder="Teks hasil pembacaan gambar akan tampil di sini. Anda dapat mengubahnya bila pembacaan kurang tepat."></textarea>
+        </div>
+        <button class="btn btn-primary btn-full" id="analyzeScreenshot" type="button" disabled>Analisis Screenshot</button>
+      </div>
+    </section>
+
+    <section class="disclaimer">
+      <svg viewBox="0 0 24 24"><path d="M12 2 4.5 5v5.7c0 4.8 3.2 9.3 7.5 10.3 4.3-1 7.5-5.5 7.5-10.3V5L12 2Z"/></svg>
+      <p><strong>Penting untuk diketahui</strong><br>Hasil CyberGuardian AI adalah indikasi risiko berdasarkan aturan yang tersedia, bukan jaminan bahwa sebuah website pasti aman atau berbahaya.</p>
+    </section>
+  </main>
+
+  <footer>
+    <a class="brand footer-brand" href="#beranda"><span class="brand-mark" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M12 2 4.5 5v5.7c0 4.8 3.2 9.3 7.5 10.3 4.3-1 7.5-5.5 7.5-10.3V5L12 2Z"/></svg></span><span>Cyber<span>Guardian</span> AI</span></a>
+    <p>Asisten sederhana untuk keputusan digital yang lebih aman.</p>
+    <div><a href="#cara-kerja">Cara Kerja</a><a href="#risiko">Jenis Risiko</a><a href="#unggah">Screenshot</a></div>
+  </footer>
+
+  <div class="modal-backdrop" id="questionModal" hidden>
+    <section class="modal" role="dialog" aria-modal="true" aria-labelledby="questionTitle">
+      <div class="modal-head">
+        <div><span class="modal-kicker">Konsultasi Keamanan</span><strong id="questionTitle">Pertanyaan 1 dari 8</strong></div>
+        <button class="icon-btn" id="closeModal" type="button" aria-label="Tutup">×</button>
+      </div>
+      <div class="progress-track"><span id="questionProgress"></span></div>
+      <div class="question-body">
+        <span class="question-category" id="questionCategory">Sumber Tautan</span>
+        <h3 id="questionText"></h3>
+        <div class="question-illustration" id="questionIllustration" aria-label="Ilustrasi contoh pertanyaan"></div>
+        <div class="question-example" id="questionExample">
+          <strong>Contoh:</strong>
+          <span id="exampleText"></span>
+        </div>
+        <div class="answer-grid" id="answerGrid">
+          <button type="button" data-answer="yes"><span class="answer-symbol yes">✓</span><span><strong>Ya</strong><small>Indikator ini berlaku</small></span></button>
+          <button type="button" data-answer="no"><span class="answer-symbol no">×</span><span><strong>Tidak</strong><small>Indikator ini tidak berlaku</small></span></button>
+          <button type="button" data-answer="unknown"><span class="answer-symbol unknown">?</span><span><strong>Tidak Tahu</strong><small>Lakukan pemeriksaan tambahan</small></span></button>
+        </div>
+      </div>
+      <div class="modal-actions">
+        <button class="btn btn-outline" id="prevQuestion" type="button">Kembali</button>
+        <button class="btn btn-primary" id="nextQuestion" type="button" disabled>Lanjut</button>
+      </div>
+    </section>
+  </div>
+
+  <div class="modal-backdrop" id="resultModal" hidden>
+    <section class="modal result-modal" role="dialog" aria-modal="true" aria-labelledby="resultTitle">
+      <div class="modal-head">
+        <div><span class="modal-kicker">Hasil Pemeriksaan</span><strong id="resultTitle">Ringkasan risiko</strong></div>
+        <button class="icon-btn" id="closeResult" type="button" aria-label="Tutup">×</button>
+      </div>
+      <div class="result-layout">
+        <div class="result-score-area">
+          <div class="result-ring" id="resultRing"><div><strong id="resultScore">0</strong><span>/100</span></div></div>
+          <span class="status-badge" id="resultBadge">Risiko Rendah</span>
+        </div>
+        <div class="result-content">
+          <h3 id="resultMainTitle">Pemeriksaan selesai</h3>
+          <p id="resultSummary"></p>
+          <div class="result-findings" id="resultFindings"></div>
+          <div class="recommendation"><strong>Rekomendasi</strong><p id="resultRecommendation"></p></div>
+        </div>
+      </div>
+      <div class="modal-actions">
+        <button class="btn btn-outline" id="deleteResult" type="button">Hapus Hasil</button>
+        <button class="btn btn-primary" id="checkAgain" type="button">Periksa Lagi</button>
+      </div>
+    </section>
+  </div>
+
+  <div class="modal-backdrop" id="historyModal" hidden>
+    <section class="modal history-modal" role="dialog" aria-modal="true" aria-labelledby="historyTitle">
+      <div class="modal-head">
+        <div><span class="modal-kicker">Dashboard</span><strong id="historyTitle">Riwayat Pemeriksaan</strong></div>
+        <button class="icon-btn" id="closeHistory" type="button" aria-label="Tutup">×</button>
+      </div>
+      <div class="history-summary">
+        <div><strong id="historyCount">0</strong><span>Total pemeriksaan</span></div>
+        <div><strong id="historyHigh">0</strong><span>Risiko tinggi ke atas</span></div>
+      </div>
+      <div class="history-list" id="historyList"></div>
+      <div class="modal-actions"><button class="btn btn-outline" id="clearHistory" type="button">Hapus Semua</button></div>
+    </section>
+  </div>
+
+  <div class="modal-backdrop" id="authModal" hidden>
+    <section class="modal auth-modal" role="dialog" aria-modal="true" aria-labelledby="authTitle">
+      <div class="modal-head">
+        <div><span class="modal-kicker">Akun Lokal</span><strong id="authTitle">Masuk ke CyberGuardian AI</strong></div>
+        <button class="icon-btn" id="closeAuth" type="button" aria-label="Tutup">×</button>
+      </div>
+      <form class="auth-form" id="authForm">
+        <label for="authName" id="authNameLabel" hidden>Nama pengguna
+          <input id="authName" type="text" autocomplete="name" placeholder="Nama Anda">
+        </label>
+        <label for="authEmail">Email
+          <input id="authEmail" type="email" required autocomplete="email" placeholder="nama@email.com">
+        </label>
+        <label for="authPassword">Password
+          <input id="authPassword" type="password" minlength="6" required autocomplete="current-password" placeholder="Minimal 6 karakter">
+        </label>
+        <p class="auth-note">Versi MVP menyimpan sesi pada perangkat ini. Jangan gunakan password penting atau nyata.</p>
+        <button class="btn btn-primary btn-full" id="authSubmit" type="submit">Masuk</button>
+      </form>
+      <button class="auth-switch" id="authSwitch" type="button">Belum punya akun? Daftar</button>
+    </section>
+  </div>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+  <script src="https://cdn.jsdelivr.net/npm/tesseract.js@5/dist/tesseract.min.js"></script>
+  <script src="script.js"></script>
+</body>
+</html>
