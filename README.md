@@ -2,7 +2,6 @@
 
 CyberGuardian AI adalah MVP website responsif untuk membantu pengguna internet mengecek indikator risiko pada tautan, screenshot, dan situasi transaksi online.
 
-Dokumen laporan lengkap tersedia di [LAPORAN_CYBERGUARDIAN_AI.md](LAPORAN_CYBERGUARDIAN_AI.md).
 
 ## Fitur
 
